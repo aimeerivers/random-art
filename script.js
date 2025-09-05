@@ -1,3 +1,48 @@
+// Artistic fonts to choose from
+const TITLE_FONTS = [
+  'cursive',
+  'fantasy',
+  'monospace',
+  'Brush Script MT, cursive',
+  'Papyrus, fantasy',
+  'Comic Sans MS, cursive',
+  'Impact, fantasy',
+  'Copperplate, fantasy',
+  'Chalkduster, fantasy',
+  'Luminari, fantasy',
+  'Marker Felt, cursive',
+  'Noteworthy, cursive',
+  'Snell Roundhand, cursive',
+  'Trattatello, fantasy',
+];
+
+function randomTitleStyle() {
+  const left = randomInt(0, window.innerWidth - 300);
+  const top = randomInt(0, window.innerHeight - 80);
+  const rotate = randomInt(-30, 30);
+  const font = TITLE_FONTS[randomInt(0, TITLE_FONTS.length - 1)];
+  const opacity = (Math.random() * 0.3 + 0.3).toFixed(2); // 0.3-0.6
+  const fontSize = `${randomInt(3, 12)}vw`; // 3vw to 12vw
+  return {
+    left: `${left}px`,
+    top: `${top}px`,
+    transform: `rotate(${rotate}deg)`,
+    fontFamily: font,
+    opacity: opacity,
+    color: randomColor(),
+    letterSpacing: `${randomInt(0, 8)}px`,
+    textShadow: `0 0 ${randomInt(2, 16)}px ${randomColor()}`,
+    fontSize: fontSize,
+  };
+}
+
+function renderTitle() {
+  const titleDiv = document.getElementById('art-title');
+  if (!titleDiv) return;
+  titleDiv.textContent = 'Random Abstract Art';
+  const style = randomTitleStyle();
+  Object.assign(titleDiv.style, style);
+}
 const container = document.getElementById('art-container');
 const SHAPE_TYPES = ['circle', 'rect', 'triangle', 'gradient', 'ellipse', 'diamond', 'star', 'hexagon', 'pentagon'];
 const COLORS = [
@@ -107,6 +152,7 @@ function fadeOut(el) {
 
 function generateArt() {
   container.innerHTML = '';
+  renderTitle();
   randomBackground();
   const shapes = [];
   const numShapes = randomInt(18, 32); // more shapes
