@@ -1,5 +1,5 @@
 const container = document.getElementById('art-container');
-const SHAPE_TYPES = ['circle', 'rect', 'triangle', 'gradient', 'ellipse', 'diamond'];
+const SHAPE_TYPES = ['circle', 'rect', 'triangle', 'gradient', 'ellipse', 'diamond', 'star', 'hexagon', 'pentagon'];
 const COLORS = [
   '#ff6f61', '#6b5b95', '#feb236', '#d64161', '#ff7b25',
   '#b5ead7', '#c7ceea', '#ffdac1', '#e2f0cb', '#f6abb6',
@@ -27,6 +27,7 @@ function randomBackground() {
   const color1 = randomColor();
   const color2 = randomColor();
   const angle = randomInt(0, 360);
+  document.body.style.transition = 'background 3s cubic-bezier(0.4,0,0.2,1)';
   document.body.style.background = `linear-gradient(${angle}deg, ${color1}, ${color2})`;
 }
 
@@ -72,6 +73,18 @@ function createShape() {
     el.style.background = randomGradient();
     el.style.transform += ' scale(1) rotate(45deg)';
     el.style.borderRadius = '0';
+    el.style.boxShadow = `0 0 ${randomInt(40, 160)}px ${randomColor()}`;
+  } else if (type === 'star') {
+    el.style.background = randomGradient();
+    el.style.clipPath = 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)';
+    el.style.boxShadow = `0 0 ${randomInt(40, 160)}px ${randomColor()}`;
+  } else if (type === 'hexagon') {
+    el.style.background = randomGradient();
+    el.style.clipPath = 'polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%)';
+    el.style.boxShadow = `0 0 ${randomInt(40, 160)}px ${randomColor()}`;
+  } else if (type === 'pentagon') {
+    el.style.background = randomGradient();
+    el.style.clipPath = 'polygon(50% 0%, 100% 38%, 81% 100%, 19% 100%, 0% 38%)';
     el.style.boxShadow = `0 0 ${randomInt(40, 160)}px ${randomColor()}`;
   }
 
