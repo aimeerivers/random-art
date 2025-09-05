@@ -130,10 +130,6 @@ function generateArt() {
       shapes.push(shape);
       fadeIn(shape);
     }
-    // Occasionally change background
-    if (Math.random() > 0.85) {
-      randomBackground();
-    }
   }, 2200); // slower interval
 }
 
