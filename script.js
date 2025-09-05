@@ -44,6 +44,7 @@ function createShape() {
   el.style.width = `${size}px`;
   el.style.height = `${size}px`;
   el.style.transform = `rotate(${rotate}deg)`;
+  el.style.opacity = (Math.random() * 0.5 + 0.5).toFixed(2); // random opacity between 0.5 and 1
 
   if (type === 'circle') {
     el.style.borderRadius = '50%';
@@ -93,7 +94,6 @@ function createShape() {
 
 function fadeIn(el) {
   setTimeout(() => {
-    el.style.opacity = 1;
     el.style.transform += ` scale(${randomInt(90, 130) / 100})`;
   }, randomInt(100, 800));
 }
