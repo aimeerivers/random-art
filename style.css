@@ -1,3 +1,16 @@
+#art-frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2vw solid rgba(60, 40, 20, 0.8);
+  border-radius: 0;
+  box-shadow: 0 0 0 2vw rgba(60,40,20,0.18), 0 0 40px 8px rgba(60,40,20,0.22);
+  background: rgba(60,40,20,0.08);
+  z-index: 999;
+  pointer-events: none;
+}
 #art-title {
   position: absolute;
   z-index: 1000;
